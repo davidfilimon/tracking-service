@@ -1,0 +1,30 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: shipping-query-service
+
+  cloud:
+    stream:
+      enabled: false
+
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: shipping_query
+      username: user
+      password: password
+      authentication-database: admin
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: shipping-query-group
+      auto-offset-reset: earliest
+      enable-auto-commit: true
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.value.default.type: com.shipping.query.events.DeliveryCreatedEvent
+        spring.json.trusted.packages: "*"
