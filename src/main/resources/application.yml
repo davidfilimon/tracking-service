@@ -1,0 +1,31 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: logistics-command-service
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/command_db
+    username: postgres
+    password: password
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  kafka:
+    bootstrap-servers: localhost:9092
+
+  cloud:
+    stream:
+      bindings:
+        delivery-out:
+          destination: logistics-events
+          group: shipping-query-group
+      kafka:
+        binder:
+          brokers: localhost:9092
